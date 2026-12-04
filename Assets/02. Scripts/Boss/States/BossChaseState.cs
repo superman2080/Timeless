@@ -1,4 +1,4 @@
-// 추격: 추격 위치를 유지하며 플레이어 X를 따라감. 뷰 전환 시 Z도 뷰별 위치로 이동
+// 추격: HP 비례 거리(ChaseZ)를 유지하며 플레이어 X를 따라감. stayDuration 후 현재 시점의 퇴장 패턴(3D 펀치 / 2D 슬램)
 public class BossChaseState : BossState
 {
     private float timer;
@@ -15,9 +15,10 @@ public class BossChaseState : BossState
     public override void Tick(float dt)
     {
         boss.MoveTowardsZ(boss.ChaseZ, boss.enterSpeed, dt);
+        boss.framingZ = boss.transform.position.z;
 
         timer += dt;
         if (timer >= boss.stayDuration)
-            boss.Machine.Change(boss.ExitState);
+            boss.Machine.Change(GameManager.Instance.currentViewMode == ViewMode.View2D ? boss.Slam2DState : boss.Punch3DState);
     }
 }
