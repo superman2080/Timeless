@@ -25,6 +25,7 @@ public class BossIntroState : BossState
         Time.timeScale = 0f;
 
         boss.SetPosition(boss.groundY + boss.dropHeight, boss.ChaseZ);
+        boss.framingZ = boss.ChaseZ;
         boss.SetModelVisible(true);
         boss.Animator.Play("Idle", 0, 0f);
         CameraManager.Instance.SetBossCamera(BossCamMode.Intro, 0f);

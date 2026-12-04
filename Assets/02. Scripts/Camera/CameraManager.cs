@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-// 보스 카메라 상태. Intro: 컷씬 카메라(뷰 무관), Chase: 3D면 보스 추격 카메라 / 2D면 기존 2D 카메라
+// 보스 카메라 상태. Intro: 컷씬 카메라(뷰 무관), Chase: 3D면 보스 추격 카메라 / 2D면 보스 2D 카메라
 public enum BossCamMode
 {
     None,
@@ -29,6 +29,15 @@ public class CameraManager : Singleton<CameraManager>
     [SerializeField] private CinemachineBrain cinemachineBrain;
     [SerializeField] private CinemachineCamera vCamBoss3D;
     [SerializeField] private CinemachineCamera vCamBossIntro;
+    [SerializeField] private CinemachineCamera vCamBoss2D;
+    [Tooltip("3D 보스 카메라 Z = 쿠파 Z + 이 값")]
+    [SerializeField] private float boss3DCamOffsetZ = -3.5f;
+    [Tooltip("2D 보스 카메라: 쿠파 뒤로 남기는 화면 여백(Z)")]
+    [SerializeField] private float boss2DMarginZ = 1.5f;
+    [Tooltip("2D 보스 카메라: 쿠파 머리 위 여백")]
+    [SerializeField] private float boss2DMarginY = 0.5f;
+    [Tooltip("2D 보스 카메라: 높이 추적 속도 (지수 보간 계수)")]
+    [SerializeField] private float boss2DFollowYSpeed = 6f;
     private BossCamMode bossCamMode = BossCamMode.None;
     private Coroutine cameraShakeCor;
     private CinemachineCamera cam => cinemachineBrain.ActiveVirtualCamera as CinemachineCamera;
@@ -155,6 +164,42 @@ public class CameraManager : Singleton<CameraManager>
             vCamBoss3D.Priority = bossCamMode == BossCamMode.Chase && !is2D ? 20 : 0;
         if (vCamBossIntro != null)
             vCamBossIntro.Priority = bossCamMode == BossCamMode.Intro ? 30 : 0;
+        if (vCamBoss2D != null)
+            vCamBoss2D.Priority = bossCamMode == BossCamMode.Chase && is2D ? 20 : 0;
+    }
+
+    // 보스 추격 카메라를 쿠파 위치에 맞춤.
+    // 3D: 쿠파 뒤를 따라감
+    // 2D: 화면 앞쪽 끝은 기본 vCam_2D와 같게 유지(앞에서 오는 오브젝트가 보이는 시간 유지), 뒤쪽 끝은 쿠파까지 넓힘.
+    //     플레이어는 항상 화면 중앙 이하(왼쪽). 넓어진 만큼 옆으로 물러남. 높이는 쿠파 머리를 따라가되 화면 위쪽 끝이 천장(ceilingY)을 넘지 않음
+    // bossTopY: 쿠파 메시 꼭대기 높이 (클립 자세에 따라 달라지므로 렌더러 bounds 사용)
+    public void UpdateBossFraming(Vector3 bossPos, float bossTopY, Vector3 playerPos, float ceilingY)
+    {
+        float bossZ = bossPos.z;
+        if (vCamBoss3D != null)
+        {
+            Vector3 p = vCamBoss3D.transform.position;
+            p.z = bossZ + boss3DCamOffsetZ;
+            vCamBoss3D.transform.position = p;
+        }
+        if (vCamBoss2D != null && vCam2D != null)
+        {
+            Vector3 basePos = vCam2D.transform.position;
+            float tanV = Mathf.Tan(vCamBoss2D.Lens.FieldOfView * 0.5f * Mathf.Deg2Rad);
+            float tanH = tanV * Camera.main.aspect;
+            float baseDist = basePos.x - playerPos.x;
+
+            float rightZ = Mathf.Max(basePos.z + baseDist * tanH, 2f * playerPos.z - (bossZ - boss2DMarginZ)); // 앞쪽 시야 유지 + 플레이어 ≤ 중앙
+            float leftZ = Mathf.Min(bossZ - boss2DMarginZ, basePos.z - baseDist * tanH);
+            float dist = Mathf.Max(baseDist, (rightZ - leftZ) * 0.5f / tanH);
+
+            float halfV = dist * tanV;
+            float targetY = Mathf.Max(basePos.y, Mathf.Min(bossTopY + boss2DMarginY - halfV, ceilingY - halfV));
+            Vector3 cur = vCamBoss2D.transform.position;
+            float y = vCamBoss2D.Priority > 0 ? Mathf.Lerp(cur.y, targetY, 1f - Mathf.Exp(-boss2DFollowYSpeed * Time.deltaTime)) : targetY;
+
+            vCamBoss2D.transform.SetPositionAndRotation(new Vector3(playerPos.x + dist, y, (leftZ + rightZ) * 0.5f), vCam2D.transform.rotation);
+        }
     }
 
     // unscaled: true면 Time.timeScale 0(컷씬 정지) 중에도 흔들림

@@ -93,6 +93,7 @@ public class Player : InteractionObject
     public PlayerFormSO DefaultForm => defaultForm;
     private float baseMapSpeed;
     private bool viewLocked;
+    private bool bossViewLocked; // 쿠파 퇴장 패턴 중 시점 전환 잠금
     #endregion
 
     #region Jump
@@ -279,8 +280,8 @@ public class Player : InteractionObject
 
     private void CheckChangeView()
     {
-        // 전환 잠금 효과(P스위치) 중엔 HP 임계값 무시
-        if (StateMachine.Stats.lockView)
+        // 전환 잠금 효과(P스위치) / 쿠파 퇴장 패턴 중엔 HP 임계값 무시
+        if (StateMachine.Stats.lockView || bossViewLocked)
             return;
 
         float hpRatio = Mathf.InverseLerp(0, stat.MaxHP, stat.HP);
@@ -289,6 +290,15 @@ public class Player : InteractionObject
             SwitchView(ViewMode.View2D);
         else if (hpRatio >= GameManager.Instance.threshold3DView && GameManager.Instance.currentViewMode == ViewMode.View2D)
             SwitchView(ViewMode.View3D);
+    }
+
+    // 쿠파 퇴장 패턴 동안 시점 전환 잠금. 풀리는 순간 HP 기준으로 재검사
+    public void SetBossViewLock(bool locked)
+    {
+        bool unlocked = bossViewLocked && !locked;
+        bossViewLocked = locked;
+        if (unlocked)
+            CheckChangeView();
     }
 
     // 뷰 전환 + BGM 트리거 + 레인 오브젝트 회수
