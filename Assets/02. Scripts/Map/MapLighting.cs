@@ -18,12 +18,18 @@ public class MapLighting : MonoBehaviour
     [Tooltip("타일 pivot 기준 메시 시작 z. Corridor 프리팹은 -18 ~ +6")]
     [SerializeField] private float tileStartOffset = -18f;
 
+    [Header("Dungeon Torch Baked Lighting")]
+    [Tooltip("DungeonCorridor 구간에도 베이크된 횃불 라이트 프로브를 적용합니다.")]
+    [SerializeField] private bool lightDungeonCorridor = true;
+    [Tooltip("DungeonCorridor 구간의 베이크 횃불 프로브 블렌드 강도 (기존 라이팅 느낌 유지, 플레이 중 실시간 조절 가능)")]
+    [SerializeField, Range(0f, 1f)] private float dungeonTorchWeight = 0.72f;
+
     private SphericalHarmonicsL2[] lit;
     private SphericalHarmonicsL2[] off;
     private SphericalHarmonicsL2[] current;
     private float[] probeZ;
     private float[] weights;
-    private readonly List<Vector2> litSpans = new List<Vector2>();
+    private readonly List<Vector3> litSpans = new List<Vector3>(); // x: start, y: end, z: strength
 
     private void Start()
     {
@@ -57,23 +63,35 @@ public class MapLighting : MonoBehaviour
 
     private bool IsLit(BackgroundType type) => System.Array.IndexOf(litBackgrounds, type) >= 0;
 
+    private float TileStrength(BackgroundType type)
+    {
+        if (IsLit(type))
+            return 1f;
+        if (lightDungeonCorridor && type == BackgroundType.DungeonCorridor)
+            return dungeonTorchWeight;
+        return 0f;
+    }
+
     private void LateUpdate()
     {
-        // 활성화된 라이팅 대상 타일의 z 구간 수집
+        // 활성화된 라이팅 대상 타일의 z 구간 및 강도 수집
         litSpans.Clear();
         foreach (var bg in mapManager.Backgrounds)
         {
-            if (!bg.gameObject.activeInHierarchy || !IsLit(bg.backgroundType))
+            if (!bg.gameObject.activeInHierarchy)
+                continue;
+            float strength = TileStrength(bg.backgroundType);
+            if (strength <= 0f)
                 continue;
             float start = bg.transform.position.z + tileStartOffset;
-            litSpans.Add(new Vector2(start, start + bg.backgroundLengthZ));
+            litSpans.Add(new Vector3(start, start + bg.backgroundLengthZ, strength));
         }
 
         bool changed = false;
         for (int i = 0; i < current.Length; i++)
         {
             float w = Weight(probeZ[i]);
-            if (w == weights[i])
+            if (Mathf.Approximately(w, weights[i]))
                 continue;
             weights[i] = w;
             current[i] = off[i] * (1f - w) + lit[i] * w;
@@ -92,7 +110,7 @@ public class MapLighting : MonoBehaviour
         {
             float d = Mathf.Max(span.x - z, z - span.y, 0f);
             float spanW = d <= 0f ? 1f : blendDistance > 0f ? 1f - Mathf.Clamp01(d / blendDistance) : 0f;
-            w = Mathf.Max(w, spanW);
+            w = Mathf.Max(w, spanW * span.z);
         }
         return w;
     }
