@@ -33,6 +33,7 @@ public static class DeadCutsceneSetupEditor
     private const string BowserControllerPath = AnimFolder + "/Bowser_DeadCutscene.controller";
     private const string MarioControllerPath = AnimFolder + "/Mario_DeadCutscene.controller";
     private const string TimelinePath = AnimFolder + "/DeadCutscene.playable";
+    private const string AudioPrefabPath = "Assets/07. Prefabs/Sound/DeadCutsceneAudio.prefab";
 
     private const string RollbackPrefKey = "Timeless_DeadCutscene_RollbackDarkHorror_v5";
 
@@ -266,6 +267,11 @@ public static class DeadCutsceneSetupEditor
         controller.lowAngleFov = 50f;
         controller.playOnStart = true;
         controller.loop = false;
+
+        // Cutscene SFX cues live in a prefab so they survive this rebuild
+        GameObject audioPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(AudioPrefabPath);
+        if (audioPrefab != null)
+            PrefabUtility.InstantiatePrefab(audioPrefab, scene);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Playables;
-using UnityEngine.SceneManagement;
+using UnityEngine.AddressableAssets;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -31,7 +31,7 @@ public class DeadCutsceneController : MonoBehaviour
     public bool playOnStart = true;
     public bool loop = false;
     [Tooltip("Press R in Play Mode to replay the cutscene.")]
-    public bool allowReplayKey = true;
+    public bool allowReplayKey = false;
 
     [Header("Low-Angle Mario Dolly Camera")]
     public bool enableLowAngleDolly = true;
@@ -71,8 +71,8 @@ public class DeadCutsceneController : MonoBehaviour
     public UnityEvent onFinalCrush;
     public UnityEvent onCutsceneComplete;
     public UnityEvent onFadeOutComplete;
-    [Tooltip("Optional scene name to load after fade-out completes. Leave empty to stay on black.")]
-    public string nextSceneName = "";
+    [Tooltip("Addressables scene address to load after fade-out completes. Leave empty to stay on black.")]
+    public string nextSceneName = "Title";
     public float postCutsceneDelay = 0.3f;
 
     private Camera _cam;
@@ -299,7 +299,7 @@ public class DeadCutsceneController : MonoBehaviour
                     {
                         string target = nextSceneName;
                         nextSceneName = "";
-                        SceneManager.LoadScene(target);
+                        Addressables.LoadSceneAsync(target);  // Title 등은 Addressables 씬
                     }
                 }
             }
@@ -309,7 +309,7 @@ public class DeadCutsceneController : MonoBehaviour
                 {
                     string target = nextSceneName;
                     nextSceneName = "";
-                    SceneManager.LoadScene(target);
+                    Addressables.LoadSceneAsync(target);  // Title 등은 Addressables 씬
                 }
             }
         }

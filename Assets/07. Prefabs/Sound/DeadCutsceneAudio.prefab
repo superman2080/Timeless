@@ -1,0 +1,237 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3736556288725454958
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4542851710613549613}
+  - component: {fileID: 3029271109434277833}
+  - component: {fileID: 5971040318836736484}
+  m_Layer: 0
+  m_Name: DeadCutsceneAudio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4542851710613549613
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3736556288725454958}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &3029271109434277833
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3736556288725454958}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &5971040318836736484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3736556288725454958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3685594ddd4d4884f9969b0f3a7c7651, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeadCutsceneAudio
+  director: {fileID: 0}
+  frameRate: 24
+  cues:
+  - frame: 0
+    clip: {fileID: 8300000, guid: 3df8a765904caeb4cbb2a6d1f481c0d2, type: 3}
+    volume: 0.35
+  - frame: 40
+    clip: {fileID: 8300000, guid: 101343e20f2dd3c40b2eb69095bdff69, type: 3}
+    volume: 0.28
+  - frame: 50
+    clip: {fileID: 8300000, guid: 1f22d2a7f76fa3d47a0e1c4b45395ea5, type: 3}
+    volume: 0.175
+  - frame: 54
+    clip: {fileID: 8300000, guid: 96267648ca70f5340aefc1a7dda213d2, type: 3}
+    volume: 0.35
+  - frame: 54
+    clip: {fileID: 8300000, guid: b42f11f73ac2486438bfa38b968810bf, type: 3}
+    volume: 0.192
+  - frame: 54
+    clip: {fileID: 8300000, guid: 8914cbd496aefef40a227d817f7f148c, type: 3}
+    volume: 0.35
+  - frame: 54
+    clip: {fileID: 8300000, guid: 727ed8df76b479c45b91ac673cd18669, type: 3}
+    volume: 0.262
+  - frame: 54
+    clip: {fileID: 8300000, guid: 00b68524900ec7646aa4d6d992201c86, type: 3}
+    volume: 0.28
+  - frame: 68
+    clip: {fileID: 8300000, guid: cd67bd0b758229d4fa0fd07541e2e380, type: 3}
+    volume: 0.192
+  - frame: 71
+    clip: {fileID: 8300000, guid: ec198e17c70082b4584a6d6c9e2f1d1c, type: 3}
+    volume: 0.298
+  - frame: 71
+    clip: {fileID: 8300000, guid: d91b182fdb64856429feb24a11bcd1d3, type: 3}
+    volume: 0.315
+  - frame: 71
+    clip: {fileID: 8300000, guid: f34caae135ed46e488ffbb1efa4d8adb, type: 3}
+    volume: 0.21
+  - frame: 71
+    clip: {fileID: 8300000, guid: 8914cbd496aefef40a227d817f7f148c, type: 3}
+    volume: 0.35
+  - frame: 71
+    clip: {fileID: 8300000, guid: 96267648ca70f5340aefc1a7dda213d2, type: 3}
+    volume: 0.35
+  - frame: 84
+    clip: {fileID: 8300000, guid: 1f22d2a7f76fa3d47a0e1c4b45395ea5, type: 3}
+    volume: 0.21
+  - frame: 88
+    clip: {fileID: 8300000, guid: d264ae5fe64717d4f8b633710842f9eb, type: 3}
+    volume: 0.332
+  - frame: 88
+    clip: {fileID: 8300000, guid: d55fdf59398f58740bc97f3490227484, type: 3}
+    volume: 0.35
+  - frame: 88
+    clip: {fileID: 8300000, guid: 8ddcb39faa1b7774baef325c8a855281, type: 3}
+    volume: 0.245
+  - frame: 88
+    clip: {fileID: 8300000, guid: 8914cbd496aefef40a227d817f7f148c, type: 3}
+    volume: 0.35
+  - frame: 88
+    clip: {fileID: 8300000, guid: 96267648ca70f5340aefc1a7dda213d2, type: 3}
+    volume: 0.35
+  - frame: 110
+    clip: {fileID: 8300000, guid: 8914cbd496aefef40a227d817f7f148c, type: 3}
+    volume: 0.35
+  - frame: 110
+    clip: {fileID: 8300000, guid: 96267648ca70f5340aefc1a7dda213d2, type: 3}
+    volume: 0.35
+  - frame: 110
+    clip: {fileID: 8300000, guid: 08586538f58feb3428565a1cf9c01ec1, type: 3}
+    volume: 0.315
+  - frame: 110
+    clip: {fileID: 8300000, guid: b42f11f73ac2486438bfa38b968810bf, type: 3}
+    volume: 0.192
+  - frame: 156
+    clip: {fileID: 8300000, guid: f34caae135ed46e488ffbb1efa4d8adb, type: 3}
+    volume: 0.28
+  - frame: 156
+    clip: {fileID: 8300000, guid: ec198e17c70082b4584a6d6c9e2f1d1c, type: 3}
+    volume: 0.28
+  - frame: 156
+    clip: {fileID: 8300000, guid: c6d06f81c7c93524dbc5e6be3afd4756, type: 3}
+    volume: 0.35
+  - frame: 156
+    clip: {fileID: 8300000, guid: 96267648ca70f5340aefc1a7dda213d2, type: 3}
+    volume: 0.35
+  - frame: 156
+    clip: {fileID: 8300000, guid: 8914cbd496aefef40a227d817f7f148c, type: 3}
+    volume: 0.35
+  - frame: 162
+    clip: {fileID: 8300000, guid: 294373beea33c0744a7320bf74243723, type: 3}
+    volume: 0.21

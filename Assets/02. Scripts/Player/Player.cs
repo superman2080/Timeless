@@ -153,7 +153,7 @@ public class Player : InteractionObject
         stat.onDied += (player) => {
             CameraManager.Instance.FadeGlitch(0.01f, 0.9f, 1f);
             Col.enabled = false;
-            Invoke("ReturnToTitle", 1.5f);
+            GameManager.Instance.OnPlayerDied();
         };
         stat.onDied += (player) => onPlayerDied.RaiseEvent();
         stat.onDied += (player) => enabled = false;
@@ -385,10 +385,5 @@ public class Player : InteractionObject
             return;
         foreach (var m in glowMaterials)
             Destroy(m);
-    }
-
-    private void ReturnToTitle()
-    {
-        GameManager.Instance.ReturnToTitle();
     }
 }
